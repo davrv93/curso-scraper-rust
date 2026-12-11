@@ -1,0 +1,19 @@
+    Updating crates.io index
+      Adding csv v1.4.0 to dependencies
+      Adding serde_json v1.0.157 to dependencies
+             Features:
+             + std
+             - alloc
+             - arbitrary_precision
+             - float_roundtrip
+             - indexmap
+             - preserve_order
+             - raw_value
+             - unbounded_depth
+    Updating crates.io index
+     Locking 5 packages to highest Rust 1.99.1 compatible versions
+      Adding csv v1.4.0
+      Adding csv-core v0.1.13
+      Adding ryu v1.0.23
+      Adding serde_json v1.0.157
+      Adding zmij v1.0.23

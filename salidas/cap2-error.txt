@@ -1,0 +1,69 @@
+   Compiling recolector v0.1.0 (/home/tu/recolector)
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+  --> src/main.rs:13:21
+   |
+13 |     let respuesta = cliente.get(INICIO).send()?;
+   |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `impl Future<Output = Result<Response, reqwest::Error>>`
+   |
+   = help: the nightly-only, unstable trait `Try` is not implemented for `impl Future<Output = Result<Response, reqwest::Error>>`
+help: consider `await`ing on the `Future`
+   |
+13 |     let respuesta = cliente.get(INICIO).send().await?;
+   |                                               ++++++
+
+warning: method call on a diverging inference variable
+  --> src/main.rs:14:38
+   |
+14 |     println!("Estado: {}", respuesta.status());
+   |                                      ^^^^^^
+   |
+   = help: consider providing a type annotation
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #156047 <https://github.com/rust-lang/rust/issues/156047>
+   = note: `#[warn(method_call_on_diverging_infer_var)]` (part of `#[warn(future_incompatible)]`) on by default
+
+error[E0599]: no method named `status` found for type `!` in the current scope
+  --> src/main.rs:14:38
+   |
+14 |     println!("Estado: {}", respuesta.status());
+   |                                      ^^^^^^ method not found in `!`
+
+error[E0599]: no method named `error_for_status` found for type `!` in the current scope
+  --> src/main.rs:17:19
+   |
+17 |         respuesta.error_for_status()?.text().await?;
+   |                   ^^^^^^^^^^^^^^^^ method not found in `!`
+
+warning: unreachable call
+  --> src/main.rs:17:19
+   |
+17 |         respuesta.error_for_status()?.text().await?;
+   |         --------- ^^^^^^^^^^^^^^^^ unreachable call
+   |         |
+   |         any code following this expression is unreachable
+   |
+   = note: `#[warn(unreachable_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method call on a diverging inference variable
+  --> src/main.rs:18:46
+   |
+18 |     println!("Recibí {} bytes de HTML", html.len());
+   |                                              ^^^
+   |
+   = help: consider providing a type annotation
+   = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+   = note: for more information, see issue #156047 <https://github.com/rust-lang/rust/issues/156047>
+
+error[E0599]: no method named `len` found for type `!` in the current scope
+  --> src/main.rs:18:46
+   |
+18 |     println!("Recibí {} bytes de HTML", html.len());
+   |                                              ^^^
+   |
+help: there is a method `le` with a similar name, but with different arguments
+  --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/cmp.rs:1440:4
+
+Some errors have detailed explanations: E0277, E0599.
+For more information about an error, try `rustc --explain E0277`.
+warning: `recolector` (bin "recolector") generated 3 warnings
+error: could not compile `recolector` (bin "recolector") due to 4 previous errors; 5 warnings emitted

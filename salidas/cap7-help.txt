@@ -1,0 +1,11 @@
+Recolecta el catálogo de books.toscrape.com
+
+Usage: recolector [OPTIONS]
+
+Options:
+      --paginas <PAGINAS>    Cuántas páginas del catálogo recorrer (hay 50) [default: 50]
+      --a-la-vez <A_LA_VEZ>  Cuántas peticiones van al mismo tiempo [default: 4]
+      --pausa-ms <PAUSA_MS>  Pausa después de cada petición, en milisegundos [default: 200]
+      --salida <SALIDA>      Archivo de salida: .csv o .json [default: libros.csv]
+  -h, --help                 Print help
+  -V, --version              Print version

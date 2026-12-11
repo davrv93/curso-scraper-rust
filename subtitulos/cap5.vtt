@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:01.320 --> 00:00:06.620
+Capítulo cinco. Una página tiene veinte libros; el catálogo completo tiene mil.
+
+00:00:08.040 --> 00:00:10.884
+Vamos a enseñarle al recolector a pasar de página.
+
+00:00:14.004 --> 00:00:17.093
+Al pie de cada página hay un botón que dice next.
+
+00:00:18.513 --> 00:00:23.724
+La última página no lo tiene. Esa ausencia será nuestra señal para detenernos.
+
+00:00:26.844 --> 00:00:33.090
+En el HTML, ese botón es un enlace dentro de un elemento de lista con la clase next.
+
+00:00:36.210 --> 00:00:40.332
+El plan del recorrido cabe en cuatro pasos. Bajar la página actual.
+
+00:00:41.752 --> 00:00:44.641
+Extraer sus libros, y sumarlos a los que ya tenemos.
+
+00:00:46.061 --> 00:00:50.521
+Preguntar si hay un enlace a la página siguiente. Si no lo hay, terminamos.
+
+00:00:51.941 --> 00:00:57.208
+Y si lo hay, hacer una pausa corta y repetir desde el primer paso, con la nueva dirección.
+
+00:01:00.328 --> 00:01:09.584
+En extraer.rs agregamos una función: siguiente. Busca ese enlace, y devuelve la dirección completa de la página que sigue.
+
+00:01:11.004 --> 00:01:19.861
+Si el enlace no está, el signo de interrogación devuelve None. Otra vez, Option nos sirve para decir: aquí puede no haber nada.
+
+00:01:21.281 --> 00:01:26.837
+También le sumé una prueba, con una línea más en la muestra de HTML.
+
+00:01:29.957 --> 00:01:38.068
+En main sumamos dos cosas arriba. Una pausa de doscientos milisegundos, que es nuestra cortesía con el servidor.
+
+00:01:39.488 --> 00:01:50.888
+Y una función bajar, que recibe el cliente y una dirección, y devuelve el HTML. Es el mismo código de antes, pero con nombre, porque ahora lo usaremos muchas veces.
+
+00:01:52.308 --> 00:01:59.019
+Los dos parámetros llevan ampersand: bajar toma prestados el cliente y la dirección, y los devuelve intactos.
+
+00:02:02.139 --> 00:02:09.861
+Ahora, el recorrido. Un reloj para medir, la página actual, una lista vacía de libros y un contador.
+
+00:02:11.281 --> 00:02:18.837
+La palabra mut indica que esas variables van a cambiar. En Rust, todo es fijo, salvo que digas lo contrario.
+
+00:02:20.257 --> 00:02:31.135
+Vec es la lista que crece, en Rust. No hace falta decir de qué es: como más abajo le sumamos libros, el compilador deduce solo que es una lista de Libro.
+
+00:02:32.555 --> 00:02:41.866
+Loop repite sin fin, hasta que alguien diga break. Bajamos la página, extraemos sus libros, y los sumamos a la lista con extend.
+
+00:02:43.286 --> 00:02:47.964
+Contamos la página e imprimimos el avance, para saber que el programa sigue vivo.
+
+00:02:49.384 --> 00:03:00.895
+Aquí está la decisión. Si siguiente devolvió Some, con otra dirección, esa pasa a ser la página actual. Si devolvió None, llegamos al final y salimos del bucle.
+
+00:03:02.315 --> 00:03:08.626
+Y antes de la siguiente vuelta, la pausa. Sleep, con await, espera sin bloquear.
+
+00:03:10.046 --> 00:03:13.813
+Al salir, imprimimos el total y cuánto tardó.
+
+00:03:16.933 --> 00:03:19.089
+Ejecútalo, y míralo avanzar.
+
+00:03:21.358 --> 00:03:25.625
+Mil libros, de cincuenta páginas, en veintiún segundos.
+
+00:03:27.045 --> 00:03:34.383
+De esos veintiuno, casi diez son pura pausa: cuarenta y nueve esperas de doscientos milisegundos.
+
+00:03:37.503 --> 00:03:41.647
+Antes de cerrar, las pruebas. Ya son cuatro, con la de la página siguiente.
+
+00:03:43.067 --> 00:03:51.045
+Cada vez que agregues una función que lee HTML, súmale su prueba con una muestra pequeña. Es el seguro más barato que existe.
+
+00:03:54.165 --> 00:04:01.021
+Tu recolector ya recorre un sitio completo siguiendo los enlaces, con paciencia, y contando lo que hace.
+
+00:04:02.441 --> 00:04:07.697
+Tu reto: haz que se detenga al llegar a diez páginas, aunque queden más.
+
+00:04:09.117 --> 00:04:16.993
+¿Se puede ir más rápido? Sí, pero no quitando la pausa, sino pidiendo varias páginas a la vez, con un límite. Eso es lo que viene.

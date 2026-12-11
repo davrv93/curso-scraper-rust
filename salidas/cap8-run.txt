@@ -1,0 +1,6 @@
+robots.txt: no existe, sin reglas
+1000 libros de 50 páginas en 4.8s
+Precio promedio: £35.07
+Precios: de £10.00 a £59.99
+Con cinco estrellas: 196
+Guardado en libros.csv

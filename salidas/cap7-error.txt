@@ -1,0 +1,2 @@
+1000 libros de 50 páginas en 5.4s
+Error: la salida debe terminar en .csv o .json

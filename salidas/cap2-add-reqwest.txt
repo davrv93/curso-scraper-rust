@@ -1,0 +1,34 @@
+    Updating crates.io index
+      Adding reqwest v0.13.5 to dependencies
+             Features:
+             + __rustls
+             + __rustls-aws-lc-rs
+             + __tls
+             + charset
+             + default-tls
+             + http2
+             + rustls
+             + system-proxy
+             - __native-tls
+             - __native-tls-alpn
+             - blocking
+             - brotli
+             - cookies
+             - deflate
+             - form
+             - gzip
+             - hickory-dns
+             - http3
+             - json
+             - multipart
+             - native-tls
+             - native-tls-no-alpn
+             - native-tls-vendored
+             - native-tls-vendored-no-alpn
+             - query
+             - rustls-no-provider
+             - socks
+             - stream
+             - zstd
+    Updating crates.io index
+     Locking 172 packages to highest Rust 1.99.1 compatible versions

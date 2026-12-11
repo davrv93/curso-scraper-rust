@@ -1,0 +1,10 @@
+.target/
+target/
+video/
+audio/
+voz/
+renders/
+libros.csv
+libros.json
+tools/__pycache__/
+.DS_Store

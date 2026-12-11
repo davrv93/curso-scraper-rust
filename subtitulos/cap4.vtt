@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:01.320 --> 00:00:04.487
+Capítulo cuatro. Hasta ahora imprimimos textos.
+
+00:00:05.907 --> 00:00:11.507
+Pero un precio que es texto no se puede sumar ni ordenar. Vamos a darle forma a los datos.
+
+00:00:14.627 --> 00:00:24.427
+Crea un archivo nuevo, extraer.rs, en la carpeta src. Será un módulo: un lugar con nombre para todo lo que sabe leer la página.
+
+00:00:25.847 --> 00:00:38.963
+Un struct define un tipo propio. Nuestro Libro tiene título como texto, precio como número con decimales, estrellas como un entero pequeño, disponible como verdadero o falso, y su enlace.
+
+00:00:40.383 --> 00:00:44.927
+La palabra pub hace públicos el tipo y sus campos, para usarlos desde main.
+
+00:00:46.347 --> 00:00:52.514
+Y la línea derive le pide al compilador que escriba por nosotros cómo imprimirlo, copiarlo y compararlo.
+
+00:00:55.634 --> 00:01:08.501
+Antes de seguir, ordenemos dos tipos que ya aparecieron varias veces. Option responde a una pregunta: ¿hay algo, o no hay nada? Sus dos formas son Some, con el valor adentro, y None.
+
+00:01:09.921 --> 00:01:18.899
+Result responde a otra: ¿salió bien, o falló? Sus dos formas son Ok, con el valor, y Err, con el error.
+
+00:01:20.319 --> 00:01:27.552
+Y el signo de interrogación funciona con los dos. Si hay valor, lo saca y sigue; si no, termina la función ahí mismo.
+
+00:01:28.972 --> 00:01:33.015
+Con estas tres piezas se escribe casi todo el manejo de casos raros en Rust.
+
+00:01:36.135 --> 00:01:46.213
+Primero un pequeño ayudante: selector recibe el texto CSS y devuelve el selector listo. Con expect dejamos un mensaje claro, por si alguna vez lo escribimos mal.
+
+00:01:47.633 --> 00:01:54.477
+Ahora, convertir el texto del precio en número. Recorremos sus caracteres y nos quedamos solo con los dígitos y el punto.
+
+00:01:55.897 --> 00:02:02.297
+Eso que va entre barras verticales es una función pequeña sin nombre: recibe cada carácter y responde si se queda.
+
+00:02:03.717 --> 00:02:07.273
+Después, parse intenta leerlo como número con decimales.
+
+00:02:08.693 --> 00:02:16.882
+La función devuelve un Option. Si el texto no era un precio, la respuesta es None, y quien llame decide qué hacer. Nada de inventar un cero.
+
+00:02:20.002 --> 00:02:25.958
+Segunda pieza: las estrellas. Tomamos la última palabra de la clase y la comparamos con match.
+
+00:02:27.378 --> 00:02:31.945
+Match se parece a un switch, pero el compilador verifica que cubras todos los casos.
+
+00:02:33.365 --> 00:02:37.232
+El guion bajo del final atrapa cualquier otra cosa, y devuelve cero.
+
+00:02:40.352 --> 00:02:48.374
+Otro ayudante, texto: busca dentro de un nodo el primer elemento que coincida, junta su texto y le quita los espacios de los bordes.
+
+00:02:49.794 --> 00:02:56.838
+Si no encuentra nada, el signo de interrogación devuelve None al instante. También funciona con Option, no solo con errores.
+
+00:02:58.258 --> 00:03:07.169
+Ahora la función central, un libro. Recibe la tarjeta y la dirección de la página, y devuelve un Libro; o nada, si a la tarjeta le falta algo.
+
+00:03:08.589 --> 00:03:16.822
+Buscamos el enlace y leemos su título. Cada signo de interrogación es una salida de emergencia: sin enlace o sin título, no hay libro.
+
+00:03:18.242 --> 00:03:24.064
+El enlace de la página es relativo, así que join lo combina con la dirección actual y lo vuelve completo.
+
+00:03:25.484 --> 00:03:30.740
+El precio encadena las dos piezas que ya tenemos: sacar el texto, y convertirlo en número.
+
+00:03:32.160 --> 00:03:39.771
+Para las estrellas, tomamos la clase del párrafo y se la pasamos a leer estrellas. Si faltara, quedan en cero.
+
+00:03:41.191 --> 00:03:46.113
+Disponible es verdadero cuando el texto de stock contiene In stock.
+
+00:03:47.533 --> 00:03:50.589
+Y con todos los valores listos, armamos el Libro.
+
+00:03:52.009 --> 00:04:01.231
+Por último, la función pública libros. Recorre todas las tarjetas y, con filter map, se queda solo con las que sí dieron un libro completo.
+
+00:04:04.351 --> 00:04:14.107
+Antes de usarlo, lo probamos. Este bloque solo se compila cuando ejecutas las pruebas. Tiene una muestra de HTML escrita a mano, con un libro inventado.
+
+00:04:15.527 --> 00:04:24.716
+Cada prueba lleva la etiqueta test y afirma algo. Esta dice que el precio con símbolo se lee bien, y que la palabra gratis no es un precio.
+
+00:04:26.136 --> 00:04:34.465
+Lo mejor de probar con una muestra es que no necesitas internet. Y si un día cambias el código, sabrás al instante si rompiste algo.
+
+00:04:37.585 --> 00:04:39.018
+Ejecuta cargo test.
+
+00:04:40.438 --> 00:04:42.516
+Tres pruebas, tres aprobadas.
+
+00:04:45.636 --> 00:04:52.280
+De vuelta en main, la primera línea, mod extraer, le avisa a Rust que ese archivo es parte del programa.
+
+00:04:53.700 --> 00:05:00.678
+Y todo el trabajo de antes se reduce a una llamada: extraer libros, que nos devuelve una lista de Libro.
+
+00:05:02.098 --> 00:05:07.632
+Ahora el precio es un número, y lo imprimimos con dos decimales. Las estrellas, con su símbolo.
+
+00:05:09.052 --> 00:05:14.852
+La última línea imprime el primer libro completo, con el formato de depuración que nos regaló derive.
+
+00:05:17.972 --> 00:05:19.194
+Ejecuta cargo run.
+
+00:05:21.667 --> 00:05:30.700
+Los mismos once libros. Pero ahora cada uno es un dato con forma: se puede ordenar, filtrar, promediar y guardar.
+
+00:05:33.820 --> 00:05:39.704
+Tienes un tipo propio, funciones pequeñas que convierten texto en valores, y pruebas que las cuidan.
+
+00:05:41.124 --> 00:05:48.124
+Tu reto: agrega una prueba con un precio que tenga coma de miles, y decide qué debería responder la función.
+
+00:05:49.544 --> 00:05:55.393
+En el siguiente capítulo dejamos la categoría de viajes, y vamos por las cincuenta páginas del catálogo.

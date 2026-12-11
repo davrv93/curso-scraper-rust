@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:01.320 --> 00:00:03.031
+Capítulo ocho, el último.
+
+00:00:04.451 --> 00:00:11.707
+Vamos a cumplir la regla que quedó pendiente desde el inicio, a cerrar un riesgo silencioso, y a compilar la versión que se entrega.
+
+00:00:14.827 --> 00:00:25.149
+El archivo robots.txt es texto simple, con reglas por líneas. User agent dice para quién son, y el asterisco significa: para todos.
+
+00:00:26.569 --> 00:00:29.413
+Disallow indica qué rutas no deben recorrerse.
+
+00:00:32.533 --> 00:00:41.933
+Nuestra función permite recibe ese texto y una ruta, y responde sí o no. Va línea por línea, quitando comentarios y espacios.
+
+00:00:43.353 --> 00:00:51.886
+Split once parte la línea en clave y valor, por los dos puntos. Con let else, si no hay dos puntos, saltamos a la siguiente línea.
+
+00:00:53.306 --> 00:00:57.628
+Si la clave es user agent, anotamos si la regla es para todos.
+
+00:00:59.048 --> 00:01:05.770
+Si es disallow, es para todos, y nuestra ruta empieza con ese valor, la respuesta es no.
+
+00:01:07.190 --> 00:01:11.646
+Y si terminamos de leer sin encontrar una prohibición, está permitido.
+
+00:01:13.066 --> 00:01:20.444
+Es una versión sencilla, que cubre el caso más común. Para sitios con reglas más finas existen crates dedicados.
+
+00:01:23.564 --> 00:01:30.750
+Revisar baja el archivo desde la raíz del sitio. Si responde cuatrocientos cuatro, el sitio no publicó reglas, y seguimos.
+
+00:01:32.170 --> 00:01:35.881
+Si existe, lo leemos, y preguntamos por nuestra ruta.
+
+00:01:39.001 --> 00:01:48.245
+En main, la revisión va antes que cualquier otra petición. Si robots dice que no, bail termina el programa con un mensaje. Sin excepciones.
+
+00:01:49.665 --> 00:01:58.598
+El segundo cuidado va después del recorrido. Si la lista quedó vacía, casi seguro la página cambió, y los selectores ya no encuentran nada.
+
+00:02:00.018 --> 00:02:04.318
+Mejor un error ruidoso que un archivo vacío que nadie revisa.
+
+00:02:05.738 --> 00:02:08.027
+Y antes de guardar, un pequeño resumen.
+
+00:02:11.147 --> 00:02:22.091
+Resumen muestra por qué valió la pena convertir los precios en números. Con iteradores sacamos el promedio, el más barato, el más caro, y cuántos tienen cinco estrellas.
+
+00:02:23.511 --> 00:02:29.633
+Fold recorre la lista llevando un acumulado: aquí, el menor o el mayor precio visto hasta el momento.
+
+00:02:31.053 --> 00:02:32.553
+Y lo imprime en tres líneas.
+
+00:02:37.291 --> 00:02:41.402
+Corre las pruebas. Ahora son cinco, con dos nuevas para robots.
+
+00:02:42.822 --> 00:02:43.833
+Todas aprobadas.
+
+00:02:46.953 --> 00:02:55.797
+Hasta hoy compilamos en modo de desarrollo, que compila rápido pero ejecuta lento. Para entregar se usa release, que optimiza de verdad.
+
+00:02:57.217 --> 00:03:00.528
+Veintitrés segundos de compilación. Veamos el resultado.
+
+00:03:01.948 --> 00:03:11.504
+Un solo archivo, de ocho megas. No necesita Rust, ni Python, ni nada instalado: lo copias a otra máquina con el mismo sistema, y corre.
+
+00:03:14.624 --> 00:03:15.935
+Ejecútalo directamente.
+
+00:03:18.019 --> 00:03:23.719
+Revisó robots, recorrió las cincuenta páginas en menos de cinco segundos, y guardó el archivo.
+
+00:03:25.139 --> 00:03:33.528
+Y nos cuenta que el precio promedio es de treinta y cinco libras, que van de diez a casi sesenta, y que ciento noventa y seis libros tienen cinco estrellas.
+
+00:03:36.648 --> 00:03:44.126
+Miremos el programa completo desde arriba. Main lee las opciones, organiza el recorrido y muestra el resumen.
+
+00:03:45.546 --> 00:03:50.929
+Cliente se ocupa de la red: el nombre, el límite de tiempo y los reintentos.
+
+00:03:52.349 --> 00:03:59.327
+Extraer convierte HTML en libros, y es el único archivo que sabe cómo está escrita la página.
+
+00:04:00.747 --> 00:04:13.447
+Guardar y robots se encargan de la salida y de los permisos. Cinco archivos pequeños, cada uno con una sola tarea. Por eso, al cambiar de sitio, casi todo el trabajo cae en uno solo.
+
+00:04:16.567 --> 00:04:24.655
+¿Qué sigue? Para otro sitio, lo que cambia es poco: los selectores, y los campos del struct. El resto del programa queda igual.
+
+00:04:26.075 --> 00:04:42.469
+Si la página arma su contenido con JavaScript, el HTML llega vacío. Antes de pensar en un navegador automático, abre la pestaña de red: casi siempre hay una API que entrega los datos en JSON, y reqwest la lee igual.
+
+00:04:43.889 --> 00:04:51.122
+Para ejecutarlo cada día, basta programar el binario de release con cron, o con el programador de tareas.
+
+00:04:52.542 --> 00:04:59.364
+Y las cuatro reglas del primer capítulo siguen mandando: permiso, robots, pausa y nombre.
+
+00:05:02.484 --> 00:05:13.806
+Empezaste con un proyecto vacío, y terminas con una herramienta real, hecha en Rust: pide, extrae, pagina, reintenta, guarda, y se explica sola.
+
+00:05:15.226 --> 00:05:23.837
+Tu reto final: adáptalo a quotes.toscrape.com, el sitio hermano, y saca la frase, el autor y las etiquetas.
+
+00:05:25.257 --> 00:05:32.961
+Todo el código está en el repositorio, un capítulo por carpeta. Ahora, cámbiale el sitio, y hazlo tuyo.

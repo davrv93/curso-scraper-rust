@@ -1,0 +1,22 @@
+    Updating crates.io index
+      Adding futures v0.3.34 to dependencies
+             Features:
+             + alloc
+             + async-await
+             + executor
+             + std
+             - bilock
+             - cfg-target-has-atomic
+             - compat
+             - futures-executor
+             - io-compat
+             - spin
+             - thread-pool
+             - unstable
+             - write-all-vectored
+    Updating crates.io index
+     Locking 4 packages to highest Rust 1.99.1 compatible versions
+      Adding futures v0.3.34
+      Adding futures-executor v0.3.34
+      Adding futures-io v0.3.34
+      Adding futures-macro v0.3.34

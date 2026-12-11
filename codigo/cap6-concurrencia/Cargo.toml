@@ -1,0 +1,15 @@
+[package]
+name = "recolector"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.105"
+futures = "0.3.34"
+reqwest = "0.13.5"
+scraper = "0.29.0"
+tokio = { version = "1.54.1", features = [
+    "macros",
+    "rt-multi-thread",
+    "time",
+] }

@@ -1,0 +1,13 @@
+   Compiling recolector v0.1.0 (/home/tu/recolector)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.56s
+     Running unittests src/main.rs (target/debug/deps/recolector-040ce1072c4726a1)
+
+running 5 tests
+test extraer::pruebas::estrellas_en_palabras ... ok
+test extraer::pruebas::precio_con_simbolo ... ok
+test robots::pruebas::sin_reglas_todo_permitido ... ok
+test robots::pruebas::respeta_lo_prohibido ... ok
+test extraer::pruebas::saca_un_libro_completo ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,5 @@
+   Compiling recolector v0.1.0 (/home/tu/recolector)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.60s
+     Running `target/debug/recolector`
+Estado: 404 Not Found
+Error: HTTP status client error (404 Not Found) for url (https://books.toscrape.com/no-existe)

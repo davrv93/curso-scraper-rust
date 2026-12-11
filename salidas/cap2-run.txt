@@ -1,0 +1,5 @@
+   Compiling recolector v0.1.0 (/home/tu/recolector)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.78s
+     Running `target/debug/recolector`
+Estado: 200 OK
+Recibí 51294 bytes de HTML

@@ -1,0 +1,12 @@
+[
+  {
+    "titulo": "A Light in the Attic",
+    "precio": 51.77,
+    "estrellas": 3,
+    "disponible": true,
+    "enlace": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html"
+  },
+  {
+    "titulo": "Tipping the Velvet",
+    "precio": 53.74,
+    "estrellas": 1,

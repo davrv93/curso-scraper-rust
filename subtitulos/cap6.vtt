@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:01.320 --> 00:00:06.142
+Capítulo seis. Veintiún segundos para mil libros no está mal.
+
+00:00:07.562 --> 00:00:13.695
+Pero la mayor parte de ese tiempo, el programa solo está esperando. Vamos a aprovechar esa espera.
+
+00:00:16.815 --> 00:00:27.471
+Hoy el recolector pide una página, espera, la procesa, y recién entonces pide la otra. Como una sola caja atendiendo en un supermercado.
+
+00:00:28.891 --> 00:00:41.047
+La idea es abrir cuatro cajas: cuatro peticiones en vuelo al mismo tiempo, y nunca más de cuatro. Así el servidor recibe un ritmo parejo, y nosotros terminamos antes.
+
+00:00:42.467 --> 00:00:52.634
+Para eso hay que conocer las direcciones de antemano. Por suerte, las páginas del catálogo se llaman page uno, page dos, y así hasta page cincuenta.
+
+00:00:55.754 --> 00:01:07.365
+Primero ordenemos la casa. Un módulo nuevo, cliente.rs, se queda con todo lo que es red. La función nuevo arma el cliente, igual que antes.
+
+00:01:08.785 --> 00:01:14.374
+Y pedir hace una sola petición: devuelve el texto, o el error de reqwest.
+
+00:01:17.494 --> 00:01:30.594
+En la red real, las cosas fallan por un rato: un corte, un servidor ocupado. Lo profesional es reintentar. Pero no siempre: un cuatrocientos cuatro no mejora por insistir.
+
+00:01:32.014 --> 00:01:44.295
+Esta función decide. Si el error trae un estado, solo vale reintentar cuando es un error del servidor, de los quinientos. Si no trae estado, fue un problema de conexión, y sí vale.
+
+00:01:45.715 --> 00:01:52.382
+Bajar envuelve a pedir dentro de un bucle. Empezamos con medio segundo de espera, y el intento número uno.
+
+00:01:53.802 --> 00:01:57.513
+Si pedir funcionó, devolvemos el HTML, y listo.
+
+00:01:58.933 --> 00:02:10.333
+Si falló, quedan intentos y vale reintentar, entonces avisamos, esperamos, y duplicamos la espera para la próxima vez. A eso se le llama retroceso exponencial.
+
+00:02:11.753 --> 00:02:15.042
+Y si ya no quedan intentos, el error sube a quien nos llamó.
+
+00:02:18.162 --> 00:02:22.459
+Para manejar varias tareas a la vez, sumamos un crate más: futures.
+
+00:02:25.579 --> 00:02:34.001
+En main, las reglas del juego van arriba, como constantes: cincuenta páginas, cuatro a la vez, y la misma pausa de doscientos milisegundos.
+
+00:02:35.421 --> 00:02:43.954
+La función una página hace el trabajo de una sola: arma su dirección con el número, la baja, hace su pausa, y devuelve los libros.
+
+00:02:47.074 --> 00:02:54.118
+Y aquí está la parte nueva. Stream iter convierte los números, del uno al cincuenta, en una fila de trabajo.
+
+00:02:55.538 --> 00:03:03.638
+Map transforma cada número en una tarea, todavía sin ejecutarla. En Rust, una tarea async no hace nada hasta que alguien la espera.
+
+00:03:05.058 --> 00:03:14.369
+Buffered es el límite: mantiene cuatro tareas en vuelo, y entrega los resultados en el mismo orden en que entraron. Por eso el archivo final saldrá ordenado.
+
+00:03:15.789 --> 00:03:22.145
+Try collect junta todo en una lista. Y si alguna página falla del todo, se detiene y devuelve ese error.
+
+00:03:23.565 --> 00:03:28.421
+Nos queda una lista de listas; flatten la aplana en una sola lista de libros.
+
+00:03:29.841 --> 00:03:31.919
+Y cerramos con el mismo mensaje final.
+
+00:03:35.039 --> 00:03:39.417
+Al compilar, Rust nos avisa algo: la función siguiente ya no se usa.
+
+00:03:40.837 --> 00:03:49.748
+No es un error; es una advertencia de código muerto. Como ahora conocemos las direcciones de antemano, la borramos junto con su prueba, y el aviso desaparece.
+
+00:03:52.868 --> 00:03:54.246
+Ahora sí, ejecuta.
+
+00:03:55.666 --> 00:03:57.377
+Mil libros en cinco segundos.
+
+00:04:00.497 --> 00:04:02.053
+Antes, veintiún segundos.
+
+00:04:03.473 --> 00:04:10.044
+Ahora, cinco. Cuatro veces más rápido, con la misma pausa por petición, y sin pasar nunca de cuatro a la vez.
+
+00:04:11.464 --> 00:04:16.375
+La diferencia no viene de apurar al servidor, sino de no desperdiciar nuestra propia espera.
+
+00:04:17.795 --> 00:04:29.973
+¿Y por qué no cincuenta a la vez? Porque para un sitio pequeño, cincuenta visitas simultáneas de un mismo programa ya se parecen a un ataque. El límite no es un detalle técnico: es parte de portarse bien.
+
+00:04:33.093 --> 00:04:36.382
+Tienes reintentos con criterio, y concurrencia con límite.
+
+00:04:37.802 --> 00:04:45.380
+Tu reto: prueba con dos y con ocho a la vez, y anota los tiempos. Vas a notar que pasar de cierto punto ya no ayuda.
+
+00:04:46.800 --> 00:04:55.467
+Falta lo que le da sentido a todo: guardar los datos, y cambiar las opciones sin tocar el código. Eso, en el capítulo siete.

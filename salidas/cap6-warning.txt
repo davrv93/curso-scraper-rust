@@ -1,0 +1,11 @@
+   Compiling recolector v0.1.0 (/home/tu/recolector)
+warning: function `siguiente` is never used
+  --> src/extraer.rs:84:8
+   |
+84 | pub fn siguiente(
+   |        ^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `recolector` (bin "recolector") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.78s

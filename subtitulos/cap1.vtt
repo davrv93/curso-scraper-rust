@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:01.320 --> 00:00:08.020
+Vas a construir un recolector de datos web con Rust, de cero a un programa que puedes usar de verdad.
+
+00:00:09.440 --> 00:00:14.729
+Son ocho capítulos cortos, y en cada uno el programa aprende a hacer algo nuevo.
+
+00:00:17.849 --> 00:00:25.793
+Un scraper hace cuatro cosas, siempre en el mismo orden. Primero pide una página web, igual que lo hace tu navegador.
+
+00:00:27.213 --> 00:00:33.202
+Después lee el HTML que le llega, que es el texto con el que está armada la página.
+
+00:00:34.622 --> 00:00:39.720
+Luego saca de ahí solamente lo que te interesa: títulos, precios, enlaces.
+
+00:00:41.140 --> 00:00:47.307
+Y al final lo guarda en un archivo que puedes abrir en Excel o usar desde otro programa.
+
+00:00:50.427 --> 00:00:58.527
+Nuestra página de práctica es books.toscrape.com: una librería de mentira, creada justamente para aprender esto.
+
+00:00:59.947 --> 00:01:05.047
+Tiene mil libros repartidos en cincuenta páginas, y nadie se molesta si la recorres.
+
+00:01:08.167 --> 00:01:13.478
+De cada libro vamos a sacar el título, el precio, las estrellas y si hay stock.
+
+00:01:16.598 --> 00:01:28.842
+Antes de escribir código, cuatro reglas que valen para cualquier sitio. La primera: recolecta solo donde está permitido. Lee los términos de uso y, si existe una API oficial, prefiérela.
+
+00:01:30.262 --> 00:01:38.468
+La segunda: revisa el archivo robots.txt, donde cada sitio dice qué partes no quiere que recorran los programas.
+
+00:01:39.888 --> 00:01:46.099
+La tercera: ve despacio, con pausas entre peticiones, para no cargar un servidor que no es tuyo.
+
+00:01:47.519 --> 00:01:52.230
+Y la cuarta: identifícate con un nombre claro, y no toques datos personales.
+
+00:01:55.350 --> 00:02:03.328
+¿Y por qué hacerlo con Rust? Porque al final tienes un solo ejecutable, que copias a un servidor y funciona sin instalar nada más.
+
+00:02:04.748 --> 00:02:10.359
+Porque el compilador te obliga a decidir qué pasa cuando algo falla, y en la web siempre falla algo.
+
+00:02:11.779 --> 00:02:16.101
+Y porque es rápido y gasta poca memoria, incluso con miles de páginas.
+
+00:02:19.221 --> 00:02:26.605
+Para seguir el curso necesitas tres cosas. Rust y cargo, que se instalan juntos con una herramienta llamada rustup.
+
+00:02:28.025 --> 00:02:36.816
+Un editor de código. Te recomiendo Visual Studio Code con la extensión rust analyzer, que marca los errores mientras escribes.
+
+00:02:38.236 --> 00:02:43.427
+Y una terminal. La que ya trae tu sistema sirve, sea Windows, Mac o Linux.
+
+00:02:46.547 --> 00:02:52.214
+Manos a la obra. Abre una terminal y comprueba que tienes Rust instalado con estos dos comandos.
+
+00:02:53.634 --> 00:02:59.090
+Si no aparece una versión, se instala en un par de minutos desde rustup.rs.
+
+00:03:00.510 --> 00:03:11.521
+Cargo es la herramienta que acompaña a Rust: crea proyectos, baja librerías, compila y ejecuta. Crea el proyecto con cargo new, y entra a su carpeta.
+
+00:03:17.033 --> 00:03:27.455
+Cargo creó dos archivos que importan. El primero es Cargo.toml, la ficha del proyecto: su nombre, su versión y la edición del lenguaje.
+
+00:03:28.875 --> 00:03:32.864
+Más abajo irán las librerías que usemos. Por ahora, ninguna.
+
+00:03:35.984 --> 00:03:44.895
+El segundo es main.rs, dentro de la carpeta src. Aquí vive el programa, y todo empieza en la función main.
+
+00:03:46.315 --> 00:03:51.226
+Cámbialo para que salude con nuestro sitio. Con let guardas un valor con nombre.
+
+00:03:52.646 --> 00:03:59.268
+Y println, con su signo de exclamación, lo imprime. Las llaves meten la variable dentro del texto.
+
+00:04:02.388 --> 00:04:09.444
+Ahora ejecuta cargo run. Cargo compila el proyecto y lo pone a correr, todo en un solo paso.
+
+00:04:10.864 --> 00:04:23.042
+Fíjate en las tres primeras líneas. Compiling avisa que está compilando, Finished que terminó, y Running que ya lo está ejecutando. Lo que sigue es la salida de tu programa.
+
+00:04:24.462 --> 00:04:30.406
+Ahí está tu primer programa en Rust. Todavía no visita nada, pero el proyecto ya está en pie.
+
+00:04:33.526 --> 00:04:39.548
+En este capítulo viste qué hace un scraper, las cuatro reglas para hacerlo bien, y creaste el proyecto.
+
+00:04:40.968 --> 00:04:47.457
+Un reto pequeño antes de seguir: cambia el mensaje y ejecuta de nuevo, para que le pierdas el miedo al compilador.
+
+00:04:48.877 --> 00:04:52.833
+En el siguiente capítulo, el recolector hace su primera petición a la web.

@@ -1,0 +1,4 @@
+   Compiling recolector v0.1.0 (/home/tu/recolector)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.74s
+     Running `target/debug/recolector`
+1000 libros de 50 páginas en 5.1s

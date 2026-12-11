@@ -1,0 +1,30 @@
+    Updating crates.io index
+      Adding tokio v1.54.1 to dependencies
+             Features:
+             + macros
+             + rt
+             + rt-multi-thread
+             + time
+             + tokio-macros
+             - bytes
+             - fs
+             - full
+             - io-std
+             - io-uring
+             - io-util
+             - libc
+             - mio
+             - net
+             - parking_lot
+             - process
+             - schedule-latency
+             - signal
+             - signal-hook-registry
+             - socket2
+             - sync
+             - taskdump
+             - test-util
+             - tracing
+             - windows-sys
+     Locking 1 package to highest Rust 1.99.1 compatible version
+      Adding tokio-macros v2.7.2

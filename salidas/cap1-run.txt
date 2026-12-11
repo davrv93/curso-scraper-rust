@@ -1,0 +1,4 @@
+   Compiling recolector v0.1.0 (/home/tu/recolector)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.30s
+     Running `target/debug/recolector`
+Recolector listo para visitar https://books.toscrape.com/

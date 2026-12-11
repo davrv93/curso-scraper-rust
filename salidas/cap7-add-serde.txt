@@ -1,0 +1,9 @@
+    Updating crates.io index
+      Adding serde v1.0.230 to dependencies
+             Features:
+             + derive
+             + serde_derive
+             + std
+             - alloc
+             - rc
+             - unstable

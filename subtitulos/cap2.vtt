@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:01.320 --> 00:00:05.687
+Capítulo dos. Tu programa va a salir a internet por primera vez.
+
+00:00:07.107 --> 00:00:11.051
+Pedirá la portada de la librería y te contará qué le respondieron.
+
+00:00:14.171 --> 00:00:26.227
+Rust trae poco de fábrica, y lo demás se suma con librerías, que aquí se llaman crates. Necesitamos tres. La primera es reqwest, escrita con doble u, que hace las peticiones web.
+
+00:00:27.647 --> 00:00:39.325
+La segunda es Tokio, el motor que permite esperar respuestas de la red sin bloquear el programa. Le pedimos tres piezas: las macros, el motor de varios hilos y el reloj.
+
+00:00:40.745 --> 00:00:44.489
+Y la tercera es anyhow, que simplifica el manejo de errores.
+
+00:00:47.609 --> 00:00:55.298
+Mira el Cargo.toml: las tres quedaron anotadas con su versión. Quien baje tu proyecto obtendrá exactamente las mismas.
+
+00:00:58.418 --> 00:01:08.344
+Vamos al código. Arriba, con use, traemos el tipo Result de anyhow y Duration, que mide tiempos. La dirección del sitio va en una constante.
+
+00:01:09.764 --> 00:01:19.586
+La función main cambia en dos cosas. Lleva la palabra async, porque va a esperar respuestas de la red, y la etiqueta tokio main, que enciende el motor.
+
+00:01:21.006 --> 00:01:26.962
+Además devuelve un Result. Eso significa: o todo salió bien, o hay un error que contar.
+
+00:01:28.382 --> 00:01:37.604
+Primero armamos un cliente. Con user agent le ponemos nombre, para identificarnos, y con timeout, un máximo de diez segundos por petición.
+
+00:01:39.024 --> 00:01:48.657
+Fíjate en el signo de interrogación del final. Quiere decir: si esto falló, sal de la función y devuelve el error. Lo vas a usar todo el tiempo.
+
+00:01:50.077 --> 00:01:58.033
+Ahora, la petición. Get prepara la dirección, send la envía, y await espera la respuesta sin congelar el programa.
+
+00:01:59.453 --> 00:02:02.131
+Imprimimos el estado con el que respondió el servidor.
+
+00:02:03.551 --> 00:02:11.695
+Con error for status, cualquier respuesta mala se convierte en error. Y con text leemos el cuerpo completo, como texto.
+
+00:02:13.115 --> 00:02:18.837
+Mostramos cuántos bytes llegaron, y terminamos con Ok, que es la forma de decir: todo bien.
+
+00:02:21.957 --> 00:02:28.979
+Ejecuta cargo run. La primera vez tarda, porque compila todas las librerías. Después es casi instantáneo.
+
+00:02:30.399 --> 00:02:38.921
+Estado doscientos, OK, y más de cincuenta y un mil bytes de HTML. Tu programa ya conversa con un servidor web.
+
+00:02:42.041 --> 00:02:48.263
+Probemos qué pasa cuando algo sale mal. Cambié la dirección por una página que no existe, y ejecuto de nuevo.
+
+00:02:49.683 --> 00:03:00.672
+El servidor respondió cuatrocientos cuatro. Error for status lo convirtió en error, y el signo de interrogación lo llevó hasta la salida de main. No hizo falta escribir ni un solo if.
+
+00:03:02.092 --> 00:03:07.403
+Ese es el estilo de Rust: los errores son valores que viajan por el programa, no sorpresas.
+
+00:03:10.523 --> 00:03:19.179
+Un momento para hablar del compilador, porque en Rust vas a conversar mucho con él. Borré a propósito el await de la petición, y compilo.
+
+00:03:20.599 --> 00:03:30.066
+El mensaje dice dónde está el problema: archivo, línea y columna. Y explica que el signo de interrogación recibió una tarea que todavía nadie esperó.
+
+00:03:31.486 --> 00:03:37.619
+Más abajo, en la línea que empieza con help, propone la solución exacta: agregar punto await.
+
+00:03:39.039 --> 00:03:50.828
+Mira también el final: cuatro errores. Pero los otros tres son consecuencia del primero. Regla práctica: arregla siempre el primer error, y vuelve a compilar.
+
+00:03:53.948 --> 00:04:02.581
+Una idea más antes de cerrar. Cuando escribes await, tu función se pausa, y Tokio aprovecha ese rato para atender otras tareas.
+
+00:04:04.001 --> 00:04:06.901
+Hoy solo hay una petición, así que no se nota.
+
+00:04:08.321 --> 00:04:15.494
+Pero en el capítulo seis vamos a lanzar varias a la vez, y ahí esta pieza hace toda la diferencia.
+
+00:04:18.614 --> 00:04:25.725
+Tienes un cliente con nombre y con límite de tiempo, una petición real, y errores que se manejan solos.
+
+00:04:27.145 --> 00:04:34.871
+Tu reto: baja el tiempo máximo a un milisegundo, ejecuta, y lee con calma el error que aparece.
+
+00:04:36.291 --> 00:04:41.293
+En el siguiente capítulo abrimos ese HTML y sacamos los primeros datos.

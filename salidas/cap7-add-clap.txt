@@ -1,0 +1,40 @@
+    Updating crates.io index
+      Adding clap v4.6.10 to dependencies
+             Features:
+             + color
+             + derive
+             + error-context
+             + help
+             + std
+             + suggestions
+             + usage
+             - cargo
+             - debug
+             - deprecated
+             - env
+             - string
+             - unicode
+             - unstable-derive-ui-tests
+             - unstable-doc
+             - unstable-ext
+             - unstable-markdown
+             - unstable-styles
+             - unstable-v5
+             - wrap_help
+    Updating crates.io index
+     Locking 15 packages to highest Rust 1.99.1 compatible versions
+      Adding anstream v1.0.1
+      Adding anstyle v1.0.15
+      Adding anstyle-parse v1.0.1
+      Adding anstyle-query v1.1.6
+      Adding anstyle-wincon v3.0.12
+      Adding clap v4.6.10
+      Adding clap_builder v4.6.10
+      Adding clap_derive v4.6.9
+      Adding clap_lex v1.1.2
+      Adding colorchoice v1.0.6
+      Adding heck v0.5.0
+      Adding is_terminal_polyfill v1.70.2
+      Adding once_cell_polyfill v1.70.2
+      Adding strsim v0.11.1
+      Adding utf8parse v0.2.2

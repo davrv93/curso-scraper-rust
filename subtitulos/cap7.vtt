@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:01.320 --> 00:00:05.464
+Capítulo siete. Mil libros en memoria no le sirven a nadie.
+
+00:00:06.884 --> 00:00:13.495
+Hoy el recolector aprende a guardar en CSV y en JSON, y a recibir opciones desde la terminal.
+
+00:00:16.615 --> 00:00:23.671
+Cuatro crates nuevos. Serde, con su función derive, sabe convertir nuestros tipos a casi cualquier formato.
+
+00:00:25.091 --> 00:00:29.980
+Los crates csv y serde json escriben esos dos formatos.
+
+00:00:31.400 --> 00:00:34.300
+Y clap arma la interfaz de línea de comandos.
+
+00:00:37.420 --> 00:00:47.596
+En el struct Libro basta una palabra. Sumamos Serialize a la lista de derive, y con eso serde ya sabe escribir un Libro, campo por campo.
+
+00:00:50.716 --> 00:01:00.748
+Módulo nuevo: guardar.rs. La función a csv abre un escritor sobre la ruta, y serializa cada libro como una fila.
+
+00:01:02.168 --> 00:01:05.768
+Al final, flush asegura que todo llegó al disco.
+
+00:01:07.188 --> 00:01:11.132
+Los nombres de las columnas salen solos, de los campos del struct.
+
+00:01:12.552 --> 00:01:23.646
+Mira el tipo de la lista: ampersand, corchetes, Libro. Es un préstamo de la lista completa. Estas funciones leen los libros, pero la lista sigue siendo de main.
+
+00:01:25.066 --> 00:01:33.188
+La función a json es todavía más corta: crea el archivo y escribe la lista completa, con sangría para que se pueda leer.
+
+00:01:34.608 --> 00:01:41.941
+Y guardar, la función pública, decide según la extensión del archivo: punto csv, o punto json.
+
+00:01:43.361 --> 00:01:47.028
+Para cualquier otra cosa, bail corta con un mensaje de error claro.
+
+00:01:50.148 --> 00:01:56.381
+Ahora, las opciones. Con clap se describen como un struct: cada campo es una opción de la terminal.
+
+00:01:57.801 --> 00:02:06.057
+Páginas, con cincuenta como valor por defecto. Los comentarios de tres barras no son adorno: clap los usa como texto de ayuda.
+
+00:02:07.477 --> 00:02:11.721
+A la vez, y pausa, reemplazan a las constantes del capítulo anterior.
+
+00:02:13.325 --> 00:02:19.847
+Y salida, la ruta del archivo. Por defecto, libros.csv.
+
+00:02:22.967 --> 00:02:34.134
+En main, una sola línea lee la terminal: Opciones parse. Si alguien escribe mal una opción, clap responde con un mensaje, y el programa ni empieza.
+
+00:02:35.554 --> 00:02:39.887
+El recorrido es el mismo, ahora con los valores que llegaron en opciones.
+
+00:02:41.307 --> 00:02:48.029
+Y al final, guardar. Si el disco falla, o la extensión es rara, el error sale por el mismo camino de siempre.
+
+00:02:51.149 --> 00:02:55.293
+Mira lo que obtuviste gratis. Ejecuta el programa con --help.
+
+00:02:56.713 --> 00:03:00.669
+Una ayuda completa, con tus comentarios y los valores por defecto.
+
+00:03:02.089 --> 00:03:06.467
+Los dos guiones sueltos separan las opciones de cargo de las opciones de tu programa.
+
+00:03:09.587 --> 00:03:12.543
+Probemos con cinco páginas, y salida en JSON.
+
+00:03:13.963 --> 00:03:18.274
+Cien libros en poco más de un segundo. Veamos el inicio del archivo.
+
+00:03:19.694 --> 00:03:22.527
+Ahí está el primer libro, con sus cinco campos.
+
+00:03:25.647 --> 00:03:29.525
+Ahora sin opciones: todo el catálogo, a CSV.
+
+00:03:30.945 --> 00:03:32.601
+Contemos las líneas del archivo.
+
+00:03:34.021 --> 00:03:41.721
+Mil una: el encabezado y mil libros. Ese archivo se abre directo en Excel, en una hoja de Google, o en pandas.
+
+00:03:44.841 --> 00:03:48.630
+Y si pido una extensión que el programa no conoce, lo dice con claridad.
+
+00:03:50.050 --> 00:03:58.572
+Aunque, fíjate: primero recorrió las cincuenta páginas, y recién después reclamó. Eso se arregla validando la salida antes de empezar.
+
+00:04:01.692 --> 00:04:07.170
+El recolector ya es una herramienta: tiene opciones, ayuda, y dos formatos de salida.
+
+00:04:08.590 --> 00:04:13.646
+Tu reto es justamente ese arreglo: valida la extensión antes de hacer la primera petición.
+
+00:04:15.066 --> 00:04:22.755
+Queda el último tramo: respetar robots.txt, avisar si la página cambió, y compilar la versión final.
