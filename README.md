@@ -8,6 +8,8 @@ El sitio de práctica es [books.toscrape.com](https://books.toscrape.com/), una 
 
 ## Los videos
 
+**Para verlos en el navegador: <https://davrv93.github.io/curso-scraper-rust/>** (GitHub no reproduce los MP4 desde la lista de archivos; ahí solo se descargan).
+
 Ocho capítulos, 40 minutos en total. Cada uno está en dos formatos, dentro de [`videos/`](videos):
 
 | Formato | Para | Medida |

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scraper en Rust · curso paso a paso</title>
+<meta name="description" content="Ocho capítulos cortos para construir un recolector de datos web en Rust. Videos para computadora y para celular.">
+<style>
+  :root { --fondo:#0d1117; --panel:#161b22; --borde:#2a313c; --texto:#e6edf3; --suave:#9aa5b1; --acento:#f46623; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:1180px; margin:0 auto; padding:28px 20px 56px; }
+  h1 { font-size:28px; margin:0 0 4px; letter-spacing:-0.01em; }
+  h1 span { color:var(--acento); }
+  .bajada { color:var(--suave); margin:0 0 22px; max-width:62ch; }
+  .formatos { display:inline-flex; border:1px solid var(--borde); border-radius:10px; overflow:hidden; margin-bottom:16px; }
+  .formatos button { background:transparent; color:var(--suave); border:0; padding:9px 16px; font:inherit; cursor:pointer; }
+  .formatos button[aria-pressed="true"] { background:var(--acento); color:#111; font-weight:600; }
+  .formatos button:focus-visible, .lista button:focus-visible, a:focus-visible { outline:2px solid var(--acento); outline-offset:2px; }
+  .cuerpo { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:20px; align-items:start; }
+  .visor { background:var(--panel); border:1px solid var(--borde); border-radius:12px; padding:12px; }
+  .visor video { display:block; width:100%; max-height:76vh; background:#000; border-radius:8px; }
+  .visor.vertical video { width:auto; max-width:100%; height:76vh; margin:0 auto; }
+  .titulo { display:flex; justify-content:space-between; gap:12px; align-items:baseline; margin:12px 4px 2px; }
+  .titulo strong { font-size:18px; }
+  .titulo a { color:var(--acento); text-decoration:none; white-space:nowrap; font-size:14px; }
+  .titulo a:hover { text-decoration:underline; }
+  .lista { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .lista button { width:100%; text-align:left; background:var(--panel); color:var(--texto); border:1px solid var(--borde); border-radius:10px; padding:11px 13px; font:inherit; cursor:pointer; display:grid; grid-template-columns:28px 1fr auto; gap:8px; align-items:center; }
+  .lista button:hover { border-color:#4a5563; }
+  .lista button[aria-current="true"] { border-color:var(--acento); box-shadow:inset 3px 0 0 var(--acento); }
+  .lista .n { color:var(--acento); font-weight:700; font-variant-numeric:tabular-nums; }
+  .lista .d { color:var(--suave); font-size:14px; font-variant-numeric:tabular-nums; }
+  .pie { margin-top:26px; color:var(--suave); font-size:15px; }
+  .pie a { color:var(--texto); }
+  @media (max-width:860px) { .cuerpo { grid-template-columns:1fr; } .visor.vertical video { height:70vh; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Scraper en <span>Rust</span></h1>
+  <p class="bajada">Ocho capítulos cortos, 40 minutos en total. Construyes un recolector de datos web desde un proyecto vacío: pide páginas, extrae datos, recorre la paginación, reintenta, guarda en CSV o JSON y respeta robots.txt.</p>
+
+  <div class="formatos" role="group" aria-label="Formato del video">
+    <button type="button" data-formato="escritorio" aria-pressed="true">Computadora</button>
+    <button type="button" data-formato="whatsapp" aria-pressed="false">Celular</button>
+  </div>
+
+  <div class="cuerpo">
+    <section class="visor" id="visor">
+      <video id="video" controls playsinline preload="metadata"></video>
+      <div class="titulo"><strong id="nombre"></strong><a id="bajar" download>Descargar</a></div>
+    </section>
+    <ol class="lista" id="lista"></ol>
+  </div>
+
+  <p class="pie">El código de cada capítulo, las salidas de terminal y los subtítulos están en el
+    <a href="https://github.com/davrv93/curso-scraper-rust">repositorio</a>. Necesitas Rust, que se instala desde
+    <a href="https://rustup.rs">rustup.rs</a> en Windows, Mac o Linux.</p>
+</main>
+<script>
+  const CAPS = [
+    ["01-el-plan-y-el-proyecto", "El plan y el proyecto", "4:55"],
+    ["02-la-primera-peticion", "La primera petición", "4:44"],
+    ["03-del-html-a-los-datos", "Del HTML a los datos", "5:05"],
+    ["04-datos-con-forma", "Datos con forma", "5:58"],
+    ["05-todas-las-paginas", "Todas las páginas", "4:19"],
+    ["06-mas-rapido-sin-abusar", "Más rápido, sin abusar", "4:58"],
+    ["07-guardar-y-preguntar", "Guardar y preguntar", "4:25"],
+    ["08-listo-para-usar", "Listo para usar", "5:35"],
+  ];
+  const video = document.getElementById("video"), visor = document.getElementById("visor");
+  const lista = document.getElementById("lista"), nombre = document.getElementById("nombre"), bajar = document.getElementById("bajar");
+  let formato = matchMedia("(max-width: 860px)").matches ? "whatsapp" : "escritorio";
+  let actual = 0;
+
+  CAPS.forEach(([, titulo, dura], i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button";
+    b.innerHTML = `<span class="n">${i + 1}</span><span>${titulo}</span><span class="d">${dura}</span>`;
+    b.addEventListener("click", () => poner(i, true));
+    li.appendChild(b); lista.appendChild(li);
+  });
+
+  function poner(i, reproducir) {
+    actual = i;
+    const [archivo, titulo] = CAPS[i];
+    const ruta = `videos/${formato}/${archivo}.mp4`;
+    video.innerHTML = `<track kind="subtitles" srclang="es" label="Español" src="subtitulos/cap${i + 1}.vtt">`;
+    video.src = ruta;
+    nombre.textContent = `${i + 1}. ${titulo}`;
+    bajar.href = ruta;
+    visor.classList.toggle("vertical", formato === "whatsapp");
+    [...lista.querySelectorAll("button")].forEach((b, k) => b.setAttribute("aria-current", k === i ? "true" : "false"));
+    document.querySelectorAll(".formatos button").forEach(b => b.setAttribute("aria-pressed", b.dataset.formato === formato ? "true" : "false"));
+    if (reproducir) video.play().catch(() => {});
+  }
+
+  document.querySelectorAll(".formatos button").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.formato === formato) return;
+    const t = video.currentTime, sonaba = !video.paused;
+    formato = b.dataset.formato;
+    poner(actual, false);
+    video.addEventListener("loadedmetadata", () => { video.currentTime = t; if (sonaba) video.play().catch(() => {}); }, { once: true });
+  }));
+
+  video.addEventListener("ended", () => { if (actual < CAPS.length - 1) poner(actual + 1, true); });
+  poner(0, false);
+</script>
+</body>
+</html>
